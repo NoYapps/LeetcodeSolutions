@@ -3,26 +3,17 @@
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
         
-        start, max = 0, 0
-        arr = list(s) #convert the word into an array of characters
+        start, m = 0, 0
         substring = set()
 
-        for i in range(len(arr)):
-            if arr[i] not in substring: #checks if repeating character
-                substring.add(arr[i])
-                if len(substring) > max: #update if substring is larger
-                     max = len(substring)
-            else:
-                sub_start = start
-                for element in arr[sub_start:(i+1)]: #remove characters before duplicate
-                        start += 1
-                        if element == arr[i]:
-                            break
-                        substring.remove(element)
-
-            print(f"i: {i}, element: {arr[i]}, set: {substring}, max: {max}, arr: {arr[start:(i+1)]}")
+        for element in s:
+            while element in substring:
+                 substring.remove(s[start])
+                 start += 1 
+            substring.add(element)
+            m = max(m, len(substring))
         
-        return max
+        return m
                     
 
 if __name__ == "__main__":
